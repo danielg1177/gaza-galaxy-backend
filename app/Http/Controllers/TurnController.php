@@ -24,7 +24,7 @@ class TurnController extends Controller
      * whose absence can never be intentional — `knockoutResumePlayerId` and the
      * farewell queue, for example, are cleared precisely by being omitted.
      */
-    private const PRESERVED_STATE_KEYS = ['scheduledMovements'];
+    private const PRESERVED_STATE_KEYS = ['scheduledMovements', 'flexibleMovement'];
 
     public function __construct(
         private NotificationService $notificationService
