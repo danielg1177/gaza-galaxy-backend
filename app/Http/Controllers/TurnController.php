@@ -30,6 +30,7 @@ class TurnController extends Controller
         'gameType',
         'spaceStructures',
         'structureBattleRemnants',
+        'roundFirstPlayerId',
     ];
 
     public function __construct(
@@ -259,7 +260,7 @@ class TurnController extends Controller
                 if ($nextPlayerRow === null || ! $nextPlayerRow->is_forfeited) {
                     $nextUser = User::find($game->current_user_id);
 
-                    if ($nextUser) {
+                    if ($nextUser && (int) $nextUser->id !== (int) $me->id) {
                         $this->notificationService->sendPushNotification(
                             $nextUser,
                             config('app.name'),
